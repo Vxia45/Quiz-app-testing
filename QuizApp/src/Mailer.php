@@ -58,17 +58,47 @@ class Mailer {
     
     private function getVerificationTemplate(string $link): string {
         return <<<HTML
-        <table align="center" width="600" cellpadding="0" cellspacing="0" style="background-color:#fff9c4; border:1px solid #ccc; border-radius:10px; font-family:Arial,sans-serif; color:#333333;">
-        <tr>
-            <td align="center" style="padding:20px; font-size:16px; line-height:1.5;">
-            Здравейте!<br><br>
-            Моля, потвърдете регистрацията си, като кликнете на следния линк:<br>
-            <a href="$link" style="color:#4caf50; word-break:break-all;">$link</a><br><br>
-            Благодарим!<br><br>
-            <img src="https://raw.githubusercontent.com/PetarK20/logo/main/logo_crp.png" alt="Лого" style="max-width:150px; height:auto; display:block; margin:0 auto 15px auto;">
-            <div style="font-size:12px; color:#777777;">&copy; 2025 QA(PAP). Всички права запазени.</div>
+        <table align="center" width="600" cellpadding="0" cellspacing="0" 
+               style="background-color:#222; border:1px solid #ff5100; border-radius:10px; font-family:'Segoe UI',Arial,sans-serif; color:#ffffff;">
+          <tr>
+            <td align="center" style="padding:40px 20px; font-size:16px; line-height:1.8;">
+              <h2 style="color:#ff5100; font-size:28px; margin:0 0 20px 0; text-transform:uppercase; letter-spacing:1px;">
+                ✉️ Потвърждение на регистрация
+              </h2>
+              
+              <p style="color:#aaa; margin:20px 0;">
+                Здравейте!<br><br>
+                Благодарим, че се регистрирахте в Quiz App.<br>
+                За да активирате акаунта си, моля кликнете на бутона по-долу:
+              </p>
+              
+              <a href="$link" 
+                 style="display:inline-block; background-color:#ff5100; color:#000; padding:15px 40px; 
+                        border-radius:4px; text-decoration:none; font-weight:700; font-size:18px; 
+                        margin:30px 0; text-transform:uppercase; letter-spacing:1px; 
+                        box-shadow: 0 4px 12px rgba(255, 81, 0, 0.3);">
+                 Потвърди регистрацията
+              </a>
+              
+              <p style="color:#666; font-size:13px; margin:20px 0;">
+                Ако бутонът не работи, копирайте и поставете този линк във вашия браузър:<br>
+                <a href="$link" style="color:#ff5100; word-break:break-all; text-decoration:none;">$link</a>
+              </p>
+              
+              <hr style="border:none; border-top:1px solid #333; margin:30px 0;">
+              
+              <img src="https://raw.githubusercontent.com/PetarK20/logo/main/logo_crp.png" alt="Logo" 
+                   style="max-width:150px; height:auto; display:block; margin:20px auto;">
+              
+              <div style="font-size:12px; color:#666; margin-top:20px;">
+                &copy; 2025 Quiz App. Всички права запазени.
+              </div>
+              
+              <div style="font-size:11px; color:#555; margin-top:15px;">
+                Ако не сте заявили тази регистрация, моля игнорирайте този имейл.
+              </div>
             </td>
-        </tr>
+          </tr>
         </table>
         HTML;
     }
@@ -76,20 +106,44 @@ class Mailer {
     private function getPasswordResetTemplate(string $link, string $courseNumber): string {
         return <<<HTML
         <table align="center" width="600" cellpadding="0" cellspacing="0" 
-               style="background-color:#fff9c4; border:1px solid #ccc; border-radius:10px; font-family:Arial,sans-serif; color:#333333;">
+               style="background-color:#222; border:1px solid #ff5100; border-radius:10px; font-family:'Segoe UI',Arial,sans-serif; color:#ffffff;">
           <tr>
-            <td align="center" style="padding:20px; font-size:16px; line-height:1.5;">
-              Здравейте, <b>$courseNumber</b>!<br><br>
-              Получихме заявка за възстановяване на паролата ви.<br>
-              Кликнете на линка по-долу, за да създадете нова парола:<br><br>
+            <td align="center" style="padding:40px 20px; font-size:16px; line-height:1.8;">
+              <h2 style="color:#ff5100; font-size:28px; margin:0 0 20px 0; text-transform:uppercase; letter-spacing:1px;">
+                🔐 Възстановяване на паролата
+              </h2>
+              
+              <p style="color:#aaa; margin:20px 0;">
+                Здравейте, <strong style="color:#ff5100;">$courseNumber</strong>!<br><br>
+                Получихме заявка за възстановяване на паролата ви в Quiz App.<br>
+                За да създадете нова парола, моля кликнете на бутона по-долу:
+              </p>
+              
               <a href="$link" 
-                 style="background-color:#4caf50;color:white;padding:10px 20px;border-radius:6px;text-decoration:none;display:inline-block;">
+                 style="display:inline-block; background-color:#ff5100; color:#000; padding:15px 40px; 
+                        border-radius:4px; text-decoration:none; font-weight:700; font-size:18px; 
+                        margin:30px 0; text-transform:uppercase; letter-spacing:1px; 
+                        box-shadow: 0 4px 12px rgba(255, 81, 0, 0.3);">
                  Смени паролата
-              </a><br><br>
-              <small>Линкът е валиден 1 час. Ако не сте заявили това, просто игнорирайте имейла.</small><br><br>
-              <img src="https://raw.githubusercontent.com/PetarK20/logo/main/logo_crp.png" alt="Лого" 
-                   style="max-width:150px; height:auto; display:block; margin:20px auto 15px auto;">
-              <div style="font-size:12px; color:#777;">&copy; 2025 Quiz App. Всички права запазени.</div>
+              </a>
+              
+              <p style="color:#666; font-size:13px; margin:20px 0;">
+                Ако бутонът не работи, копирайте и поставете този линк във вашия браузър:<br>
+                <a href="$link" style="color:#ff5100; word-break:break-all; text-decoration:none;">$link</a>
+              </p>
+              
+              <hr style="border:none; border-top:1px solid #333; margin:30px 0;">
+              
+              <img src="https://raw.githubusercontent.com/PetarK20/logo/main/logo_crp.png" alt="Logo" 
+                   style="max-width:150px; height:auto; display:block; margin:20px auto;">
+              
+              <div style="font-size:12px; color:#666; margin-top:20px;">
+                &copy; 2025 Quiz App. Всички права запазени.
+              </div>
+              
+              <div style="font-size:11px; color:#555; margin-top:15px;">
+                Линкът е валиден 1 час. Ако не сте заявили това, моля игнорирайте този имейл.
+              </div>
             </td>
           </tr>
         </table>

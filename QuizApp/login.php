@@ -35,56 +35,65 @@ use QuizApp\User;
 $error = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    try {
-        $user = new User();
-        
-        if ($user->login($_POST['course_number'], $_POST['password'])) {
-            header("Location: quiz.php");
-            exit;
-        } else {
-            $error = "Грешен курс номер или парола!";
-        }
-    } catch (Exception $e) {
-        $error = "Грешка: " . $e->getMessage();
+    $user = new User();
+    if ($user->login($_POST['username'], $_POST['password'])) {
+        header("Location: quiz.php");
+        exit;
+    } else {
+        $error = "Грешно потребителско име или парола!";
     }
 }
 ?>
 <!DOCTYPE html>
 <html lang="bg">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Вход - Quiz App</title>
     <link rel="stylesheet" href="css/style.css">
-    <link rel="icon" type="image/png" sizes="32x32" href="logo-32.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/logo_crp1.png">
 </head>
-<body class="login-page">
-<div class="container">
-    <h2>Вход</h2>
 
-    <?php if ($error): ?>
-        <div class="message error"><?= htmlspecialchars($error) ?></div>
-    <?php endif; ?>
+<body class="auth-page">
+    <div class="animated-bg" id="animatedBg"></div>
 
-    <form method="post">
-        <label for="course_number" class="sr-only">Курс номер</label>
-        <input type="text" id="course_number" name="course_number" 
-               placeholder="Курс номер" required autofocus>
-        
-        <label for="password" class="sr-only">Парола</label>
-        <input type="password" id="password" name="password" 
-               placeholder="Парола" required>
-        
-        <button type="submit" class="btn">Вход</button>
-    </form>
-    
-    <p class="text-center mt-2">
-        <a href="forgot_password.php">Забравена парола?</a>
-    </p>
-    
-    <p class="text-center">
-        Нямате акаунт? <a href="index.php">Регистрация</a>
-    </p>
-</div>
+    <div class="container">
+        <div class="content">
+            <h2>Вход</h2>
+
+            <?php if ($error): ?>
+                <div class="message error"><?= htmlspecialchars($error) ?></div>
+            <?php endif; ?>
+
+            <form method="post" class="form">
+                <div class="form-group">
+                    <input type="text" id="username" name="username" required autofocus>
+                    <label for="username">Потребителско име или Имейл</label>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="password" name="password" required>
+                    <label for="password">Парола</label>
+                </div>
+                <div class="auth-links">
+                    <a href="forgot_password.php">Забравена парола?</a>
+                    <a href="register.php">Регистрация</a>
+                </div>
+                <div class="form-group">
+                    <input type="submit" value="Вход">
+                </div>
+                
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const bg = document.getElementById('animatedBg');
+        for (let i = 0; i < 260; i++) {
+            const span = document.createElement('span');
+            bg.appendChild(span);
+        }
+    </script>
 </body>
+
 </html>

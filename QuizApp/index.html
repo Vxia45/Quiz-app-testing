@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="bg">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="images/logo_crp1.png"
+    />
+
+    <title>PAP Tests</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* Пълна забрана на скролването */
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100vh;
+        overflow: hidden; /* Спира всякакъв скрол */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--bg-dark);
+      }
+
+      .main-card {
+        background: #181818;
+        width: 95%;
+        max-width: 1100px;
+        /* Картата заема максимално място, но не излиза от екрана */
+        height: auto;
+        max-height: 95vh;
+        padding: clamp(1rem, 3vw, 3rem);
+        border-radius: 12px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+        z-index: 10;
+        border: 1px solid #282828;
+        display: flex;
+        flex-direction: column;
+        box-sizing: border-box;
+      }
+
+      /* Хедър с огромно лого */
+      .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #333;
+        padding-bottom: 1.5rem;
+        margin-bottom: clamp(1rem, 4vh, 3rem);
+      }
+
+      .logo-container {
+        display: flex;
+        align-items: center;
+        gap: clamp(10px, 2vw, 25px);
+        text-decoration: none;
+      }
+
+      .logo-container img {
+        /* Огромно лого, което се свива спрямо височината на екрана (vh) */
+        height: clamp(80px, 18vh, 150px);
+        width: auto;
+      }
+
+      .logo-container span {
+        font-size: clamp(1.5rem, 4vw, 3rem);
+        font-weight: 900;
+        color: var(--primary);
+        letter-spacing: -1px;
+        line-height: 1;
+      }
+
+      .auth-group {
+        display: flex;
+        gap: 10px;
+      }
+
+      /* Централна секция */
+      .hero-section {
+        text-align: center;
+        flex-grow: 1; /* Заема наличното пространство */
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .hero-section h1 {
+        color: var(--primary);
+        font-size: clamp(1.8rem, 5vh, 3.5rem);
+        margin: 0 0 0.5rem 0;
+        text-transform: uppercase;
+      }
+
+      .hero-section h2 {
+        font-size: clamp(1rem, 2.5vh, 1.5rem);
+        color: var(--text);
+        opacity: 0.8;
+        margin-bottom: 1.5rem;
+      }
+
+      /* Категории - по-компактни, за да не бутат надолу */
+      .cat-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+        margin-top: 2rem;
+      }
+
+      .cat-item {
+        background: var(--primary);
+        color: #000;
+        padding: clamp(10px, 2vh, 20px);
+        text-align: center;
+        font-weight: 800;
+        text-decoration: none;
+        border-radius: 4px;
+        font-size: clamp(0.8rem, 1.5vw, 1rem);
+        transition: 0.3s;
+      }
+
+      .cat-item:hover {
+        filter: brightness(1.2);
+        transform: translateY(-3px);
+      }
+
+      /* Бутон за старт */
+      .cta-btn {
+        background: var(--primary);
+        color: #fff;
+        padding: clamp(12px, 2.5vh, 20px) clamp(30px, 5vw, 60px);
+        font-size: clamp(1rem, 2vh, 1.3rem);
+        text-decoration: none;
+        font-weight: 700;
+        align-self: center;
+        border-radius: 4px;
+        transition: 0.3s;
+      }
+
+      /* Responsive за много малки екрани */
+      @media (max-height: 600px) {
+        .cat-grid {
+          display: none;
+        } /* Скрива категориите при много ниски екрани, за да няма скрол */
+        .card-header {
+          margin-bottom: 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="animated-bg" id="animatedBg"></div>
+
+    <div class="main-card">
+      <header class="card-header">
+        <a href="index.php" class="logo-container">
+          <img src="images/logo_crp.png" alt="Logo" />
+          <span>PAP TESTS</span>
+        </a>
+        <div class="auth-group">
+          <a
+            href="leaderboard.php"
+            class="btn-outline"
+            style="
+              padding: 8px 20px;
+              font-size: 0.8rem;
+              border: 1px solid var(--primary);
+              color: var(--primary);
+              text-decoration: none;
+              font-weight: bold;
+              border-radius: 4px;
+              margin-right: 10px;
+            "
+            >КЛАСАЦИЯ</a
+          >
+
+          <a href="login.php" class="btn-outline" ...>ВХОД</a>
+        </div>
+      </header>
+
+      <main class="hero-section">
+        <h1>ТЕСТВАЙ ЗНАНИЯТА СИ</h1>
+        <h2>ПРОФЕСИОНАЛНА ПЛАТФОРМА ЗА ТЕСТОВЕ</h2>
+
+        <a href="register.php" class="cta-btn">ЗАПОЧНИ СЕГА</a>
+
+        <div style="margin-top: 3rem">
+          <p
+            style="
+              font-size: 0.7rem;
+              letter-spacing: 2px;
+              opacity: 0.5;
+              margin-bottom: 1rem;
+            "
+          >
+            ПОПУЛЯРНИ КАТЕГОРИИ
+          </p>
+          <div class="cat-grid">
+            <a href="quiz.php" class="cat-item">Java</a>
+            <a href="quiz.php" class="cat-item">JavaScript</a>
+            <a href="quiz.php" class="cat-item">Python</a>
+          </div>
+        </div>
+      </main>
+
+      <footer
+        style="
+          text-align: center;
+          margin-top: 2rem;
+          font-size: 0.7rem;
+          opacity: 0.3;
+        "
+      >
+        &copy; 2026 PAP - Quiz
+      </footer>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const bgContainer = document.getElementById("animatedBg");
+        for (let i = 0; i < 260; i++) {
+          const span = document.createElement("span");
+          bgContainer.appendChild(span);
+        }
+      });
+    </script>
+  </body>
+</html>
